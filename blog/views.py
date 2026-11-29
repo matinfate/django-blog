@@ -1,5 +1,4 @@
 from django.db.models import Q
-from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, ListView
 
 from .forms import PostForm
@@ -27,4 +26,3 @@ class PostCreateView(CreateView):
     model = Post
     form_class = PostForm
     template_name = "blog/post_create.html"
-    success_url = reverse_lazy("blog:post_list")

@@ -13,7 +13,8 @@
     </form>
 
     {% for post in posts %}
-        <h2><a href="{% url 'blog:post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
+        <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+
         <time>{{ post.created_at|jalali }}</time>
     {% endfor %}
 
