@@ -6,7 +6,7 @@ register = template.Library()
 
 
 @register.filter
-def to_jalali(value):
+def jalali(value):
     if not value:
         return ""
     local = timezone.localtime(value)
