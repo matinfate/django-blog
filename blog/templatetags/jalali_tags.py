@@ -4,14 +4,10 @@ from django.utils import timezone
 
 register = template.Library()
 
-MONTHS = ("فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد",
-          "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند")
-
-Fa_Digits = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 @register.filter
-def jalali(value):
+def to_jalali(value):
+    if not value:
+        return ""
     local = timezone.localtime(value)
-    j = jdatetime.datetime.fromgregorian(date=local.date())
-    text = f"{j.day} {MONTHS[j.month - 1]} {j.year}"
-    return text.translate(Fa_Digits)
+    return jdatetime.datetime.fromgregorian(datetime=local).strftime("%Y/%m/%d %H:%M")
